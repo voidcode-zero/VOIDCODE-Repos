@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VOIDCODE // Developer Repo & Sponsor Hub</title>
+  <title>VOIDCODE // Developer Repo & Open-Source Hub</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-black: #070709;
+      --bg-black: #060608;
       --bg-elevated: #111116;
-      --glass-red: rgba(255, 23, 68, 0.07);
-      --glass-dark: rgba(18, 18, 24, 0.72);
+      --glass-red: rgba(255, 23, 68, 0.08);
+      --glass-dark: rgba(16, 16, 22, 0.76);
       --border-subtle: rgba(255, 255, 255, 0.09);
-      --border-red: rgba(255, 23, 68, 0.45);
+      --border-red: rgba(255, 23, 68, 0.48);
       --red-primary: #ff1744;
       --red-bright: #ff4569;
-      --red-glow: rgba(255, 23, 68, 0.35);
+      --red-glow: rgba(255, 23, 68, 0.38);
       --text-main: #f5f5f7;
       --text-dim: #9e9ea8;
       --terminal-green: #22c55e;
@@ -29,6 +29,10 @@
       box-sizing: border-box;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     html, body {
       background-color: var(--bg-black) !important;
       color: var(--text-main) !important;
@@ -38,18 +42,17 @@
       line-height: 1.65;
     }
 
-    /* Animated Crimson & Obsidian Ambient Layer */
+    /* Ambient Crimson Glow & Grid */
     .bg-mesh {
       position: fixed;
       inset: 0;
       z-index: 0;
       pointer-events: none;
       background:
-        radial-gradient(circle at 20% 10%, rgba(255, 23, 68, 0.18), transparent 45%),
-        radial-gradient(circle at 85% 25%, rgba(185, 28, 28, 0.14), transparent 42%),
-        radial-gradient(circle at 50% 90%, rgba(255, 23, 68, 0.10), transparent 50%),
-        #070709;
-      animation: pulseBg 8s ease-in-out infinite alternate;
+        radial-gradient(circle at 20% 12%, rgba(255, 23, 68, 0.16), transparent 45%),
+        radial-gradient(circle at 82% 28%, rgba(185, 28, 28, 0.14), transparent 44%),
+        radial-gradient(circle at 50% 92%, rgba(255, 23, 68, 0.10), transparent 50%),
+        #060608;
     }
 
     .grid-lines {
@@ -58,28 +61,25 @@
       z-index: 0;
       pointer-events: none;
       background-image:
-        linear-gradient(rgba(255, 23, 68, 0.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 23, 68, 0.05) 1px, transparent 1px);
+        linear-gradient(rgba(255, 23, 68, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 23, 68, 0.045) 1px, transparent 1px);
       background-size: 42px 42px;
       mask-image: radial-gradient(circle at center, black 35%, transparent 88%);
       -webkit-mask-image: radial-gradient(circle at center, black 35%, transparent 88%);
     }
 
-    @keyframes pulseBg {
-      0% { filter: brightness(0.95); transform: scale(1); }
-      100% { filter: brightness(1.12); transform: scale(1.03); }
-    }
-
     /* Navbar */
     .navbar {
-      position: sticky;
+      position: fixed;
       top: 0;
-      z-index: 20;
+      left: 0;
+      right: 0;
+      z-index: 50;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 1.1rem 6%;
-      background: rgba(10, 10, 14, 0.78);
+      padding: 1rem 6%;
+      background: rgba(8, 8, 12, 0.72);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border-red);
@@ -87,21 +87,18 @@
 
     .brand-logo {
       font-size: 1.25rem;
-      font-weight: 700;
+      font-weight: 800;
       letter-spacing: 2px;
       color: var(--red-bright);
       text-decoration: none;
       text-shadow: 0 0 18px var(--red-glow);
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
     }
 
     .nav-right {
       display: flex;
       align-items: center;
-      gap: 1.25rem;
+      gap: 0.9rem;
     }
 
     .nav-btn {
@@ -109,10 +106,11 @@
       border: 1px solid var(--border-subtle);
       color: var(--text-main);
       font-family: inherit;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       padding: 0.45rem 0.95rem;
       border-radius: 6px;
       cursor: pointer;
+      text-decoration: none;
       transition: all 0.25s ease;
     }
 
@@ -123,40 +121,86 @@
       box-shadow: 0 0 15px var(--red-glow);
     }
 
-    /* Wrapper */
-    .wrapper {
+    /* ==========================================================
+       SCROLL-BLUR PORTRAIT HERO STAGE
+       ========================================================== */
+    .portrait-scroll-stage {
       position: relative;
+      height: 145vh; /* Extra scroll room so blur transition feels cinematic */
       z-index: 1;
-      max-width: 1220px;
-      margin: 0 auto;
-      padding: 3rem 1.5rem 4.5rem;
     }
 
-    /* Hero */
-    .hero {
+    .portrait-sticky-frame {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Fixed/Sticky Portrait Layer that blurs into background on scroll */
+    .hero-portrait-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      will-change: transform, filter, opacity;
+      transform-origin: center center;
+    }
+
+    .hero-portrait-layer img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 18%;
+      filter: contrast(1.06) saturate(1.08);
+    }
+
+    /* Crimson & Dark Vignette Overlay so text & red-black theme pop */
+    .hero-vignette {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 38%, rgba(255, 23, 68, 0.14), rgba(6, 6, 8, 0.62) 65%, #060608 98%),
+        linear-gradient(180deg, rgba(6, 6, 8, 0.45) 0%, rgba(6, 6, 8, 0.25) 45%, #060608 100%);
+    }
+
+    /* Hero Foreground Content */
+    .hero-overlay-content {
+      position: relative;
+      z-index: 3;
+      max-width: 820px;
+      padding: 1.8rem 2rem;
+      margin: 0 1.2rem;
+      margin-top: 24vh;
       text-align: center;
-      padding: 2.5rem 1.5rem 3rem;
-      margin-bottom: 2.5rem;
-      border-radius: 18px;
-      background: var(--glass-dark);
+      border-radius: 20px;
+      background: rgba(10, 10, 15, 0.62);
       border: 1px solid var(--border-red);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      box-shadow: 0 15px 45px rgba(0, 0, 0, 0.65), inset 0 0 30px rgba(255, 23, 68, 0.06);
-      animation: fadeSlideUp 0.7s ease forwards;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.8), 0 0 30px rgba(255, 23, 68, 0.18);
+      will-change: transform, opacity;
     }
 
     .status-pill {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--red-bright);
-      background: rgba(255, 23, 68, 0.12);
+      background: rgba(255, 23, 68, 0.14);
       border: 1px solid var(--border-red);
       padding: 0.35rem 0.9rem;
       border-radius: 999px;
-      margin-bottom: 1.2rem;
+      margin-bottom: 1rem;
     }
 
     .dot {
@@ -173,45 +217,87 @@
       50% { opacity: 0.3; }
     }
 
-    .hero h1 {
-      font-size: clamp(1.9rem, 4.5vw, 3.2rem);
-      font-weight: 700;
+    .hero-overlay-content h1 {
+      font-size: clamp(1.85rem, 4.5vw, 3.15rem);
+      font-weight: 800;
       color: #ffffff;
       letter-spacing: -0.5px;
-      margin-bottom: 0.9rem;
+      margin-bottom: 0.7rem;
     }
 
-    .hero h1 span {
+    .hero-overlay-content h1 span {
       color: var(--red-primary);
-      text-shadow: 0 0 22px var(--red-glow);
+      text-shadow: 0 0 24px var(--red-glow);
     }
 
-    .hero p {
-      max-width: 680px;
+    .hero-overlay-content p {
+      color: #d0d0da;
+      font-size: 0.92rem;
+      max-width: 620px;
+      margin: 0 auto 1.25rem;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .scroll-cue {
+      position: absolute;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 4;
+      font-size: 0.75rem;
+      color: var(--red-bright);
+      letter-spacing: 2px;
+      opacity: 0.85;
+      animation: bounceCue 2s infinite;
+    }
+
+    @keyframes bounceCue {
+      0%, 100% { transform: translate(-50%, 0); }
+      50% { transform: translate(-50%, 6px); }
+    }
+
+    /* ==========================================================
+       MAIN CONTENT & CATEGORIZED SECTIONS
+       ========================================================== */
+    .wrapper {
+      position: relative;
+      z-index: 5;
+      max-width: 1240px;
       margin: 0 auto;
-      color: var(--text-dim);
-      font-size: 0.95rem;
+      padding: 2.5rem 1.5rem 5rem;
+      background: linear-gradient(180deg, rgba(6, 6, 8, 0.85) 0%, #060608 140px);
     }
 
-    /* Search & Filter */
+    /* Toolbar */
     .toolbar {
       display: flex;
       flex-wrap: wrap;
       gap: 0.85rem;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 2.2rem;
+      margin-bottom: 2.5rem;
+      padding: 1.1rem;
+      border-radius: 14px;
+      background: var(--glass-dark);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(18px);
     }
 
     .search-input {
-      flex: 1 1 320px;
+      flex: 1 1 300px;
       background: var(--bg-elevated);
       color: var(--text-main);
       border: 1px solid var(--border-subtle);
       border-radius: 8px;
       padding: 0.8rem 1.1rem;
       font-family: inherit;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       outline: none;
       transition: all 0.25s ease;
     }
@@ -231,10 +317,10 @@
       background: var(--bg-elevated);
       color: var(--text-dim);
       border: 1px solid var(--border-subtle);
-      padding: 0.65rem 1rem;
+      padding: 0.62rem 0.95rem;
       border-radius: 8px;
       font-family: inherit;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       cursor: pointer;
       transition: all 0.25s ease;
     }
@@ -242,7 +328,54 @@
     .filter-btn:hover, .filter-btn.active {
       color: #fff;
       border-color: var(--red-primary);
-      background: rgba(255, 23, 68, 0.18);
+      background: rgba(255, 23, 68, 0.2);
+      box-shadow: 0 0 12px rgba(255, 23, 68, 0.25);
+    }
+
+    /* Separate Category Section Blocks */
+    .category-section {
+      margin-bottom: 3.5rem;
+      animation: fadeSlideUp 0.55s ease both;
+    }
+
+    .category-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.4rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border-red);
+    }
+
+    .category-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .category-slash {
+      color: var(--red-primary);
+      font-weight: 800;
+      font-size: 1.35rem;
+      text-shadow: 0 0 14px var(--red-glow);
+    }
+
+    .category-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.5px;
+    }
+
+    .category-badge {
+      font-size: 0.75rem;
+      color: var(--red-bright);
+      background: rgba(255, 23, 68, 0.12);
+      border: 1px solid var(--border-red);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
     }
 
     /* Cards Grid */
@@ -263,7 +396,6 @@
       flex-direction: column;
       justify-content: space-between;
       transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-      animation: fadeSlideUp 0.55s ease both;
     }
 
     .card:hover {
@@ -284,7 +416,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      opacity: 0.88;
+      opacity: 0.9;
       transition: transform 0.45s ease;
     }
 
@@ -296,7 +428,7 @@
       position: absolute;
       top: 10px;
       right: 10px;
-      background: rgba(7, 7, 9, 0.85);
+      background: rgba(7, 7, 9, 0.88);
       border: 1px solid var(--border-red);
       color: var(--red-bright);
       font-size: 0.72rem;
@@ -312,16 +444,16 @@
     }
 
     .card-title {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 700;
       color: #fff;
       margin-bottom: 0.55rem;
     }
 
     .card-desc {
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       color: var(--text-dim);
-      margin-bottom: 1.1rem;
+      margin-bottom: 1.15rem;
       flex: 1;
     }
 
@@ -365,7 +497,7 @@
     }
 
     .btn-outline-red:hover {
-      background: rgba(255, 23, 68, 0.2);
+      background: rgba(255, 23, 68, 0.22);
       color: #fff;
     }
 
@@ -384,6 +516,7 @@
     /* Dedicated Details Page View */
     #detailsPage {
       display: none;
+      padding-top: 6rem;
       animation: fadeSlideUp 0.45s ease;
     }
 
@@ -460,11 +593,11 @@
     /* Footer */
     footer {
       position: relative;
-      z-index: 1;
+      z-index: 5;
       text-align: center;
       padding: 1.8rem 1rem;
       border-top: 1px solid var(--border-subtle);
-      background: rgba(10, 10, 14, 0.85);
+      background: rgba(8, 8, 12, 0.92);
       color: var(--text-dim);
       font-size: 0.82rem;
     }
@@ -478,7 +611,9 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    @media (max-width: 520px) {
+    @media (max-width: 640px) {
+      .portrait-scroll-stage { height: 125vh; }
+      .hero-overlay-content { margin-top: 30vh; padding: 1.35rem 1.15rem; }
       .grid { grid-template-columns: 1fr; }
       .card-actions { grid-template-columns: 1fr; }
       .btn-full { grid-column: span 1; }
@@ -495,63 +630,311 @@
     <a class="brand-logo" onclick="openHomePage()">[ VOIDCODE ]</a>
     <div class="nav-right">
       <button type="button" class="nav-btn active" id="navHomeBtn" onclick="openHomePage()">HOME</button>
+      <a class="nav-btn" href="#reposSection" onclick="openHomePage()">REPOS</a>
       <a class="nav-btn" href="https://github.com/VOIDCODE-ZERO" target="_blank" rel="noopener">GITHUB</a>
     </div>
   </header>
 
-  <main class="wrapper">
-    <!-- HOME PAGE -->
-    <section id="homePage">
-      <div class="hero">
-        <div class="status-pill"><span class="dot"></span> CRIMSON DEV REPOSITORY & SPONSOR INDEX</div>
-        <h1>VOIDCODE <span>DEV HUB</span></h1>
-        <p>Dark-mode open-source directory with sponsor links, direct downloads, and a dedicated page for step-by-step download & setup guides.</p>
-      </div>
+  <!-- HOME PAGE -->
+  <div id="homePage">
+    <!-- Full-Viewport Portrait Showcase with Scroll-to-Blur Animation -->
+    <section class="portrait-scroll-stage" id="portraitStage">
+      <div class="portrait-sticky-frame">
+        <div class="hero-portrait-layer" id="heroPortraitLayer">
+          <!-- Place your uploaded portrait image as hero-portrait.png in the same folder as index.html -->
+          <img src="hero-portrait.png" alt="VOIDCODE Developer Portrait"
+               onerror="this.src='https://opengraph.githubassets.com/1/VOIDCODE-ZERO'">
+        </div>
+        <div class="hero-vignette"></div>
 
+        <div class="hero-overlay-content" id="heroTextCard">
+          <div class="status-pill"><span class="dot"></span> VOIDCODE-ZERO // OPEN-SOURCE & PAID ALTERNATIVES</div>
+          <h1>VOIDCODE <span>DEV HUB</span></h1>
+          <p>Curated directory of 20 developer repositories & open-source alternatives — organized by category with step-by-step download & setup guides.</p>
+          <div class="hero-cta-row">
+            <a href="#reposSection" class="btn btn-red">EXPLORE 20 REPOS ↓</a>
+            <a href="https://github.com/VOIDCODE-ZERO" target="_blank" rel="noopener" class="btn btn-outline-red">GITHUB PROFILE</a>
+          </div>
+        </div>
+
+        <div class="scroll-cue" id="scrollCue">SCROLL TO EXPLORE ↓</div>
+      </div>
+    </section>
+
+    <!-- Categorized Repositories Container -->
+    <main class="wrapper" id="reposSection">
       <div class="toolbar">
-        <input type="text" id="searchInput" class="search-input" placeholder="Search project name, stack, or description..." oninput="renderProjects()" />
+        <input type="text" id="searchInput" class="search-input" placeholder="Search project name, alternative for, or description..." oninput="renderProjects()" />
         <div class="filter-group">
-          <button type="button" class="filter-btn active" data-cat="all" onclick="setCategory('all', this)">ALL (10)</button>
-          <button type="button" class="filter-btn" data-cat="Core & Data" onclick="setCategory('Core & Data', this)">CORE & DATA</button>
-          <button type="button" class="filter-btn" data-cat="Web & Maps" onclick="setCategory('Web & Maps', this)">WEB & MAPS</button>
-          <button type="button" class="filter-btn" data-cat="Security & Linux" onclick="setCategory('Security & Linux', this)">SECURITY & LINUX</button>
+          <button type="button" class="filter-btn active" data-cat="all" onclick="setCategory('all', this)">ALL CATEGORIES (20)</button>
+          <button type="button" class="filter-btn" data-cat="Paid Alternatives" onclick="setCategory('Paid Alternatives', this)">PAID ALTERNATIVES (10)</button>
+          <button type="button" class="filter-btn" data-cat="Core & Data" onclick="setCategory('Core & Data', this)">CORE & DATA (3)</button>
+          <button type="button" class="filter-btn" data-cat="Web & Maps" onclick="setCategory('Web & Maps', this)">WEB & MAPS (3)</button>
+          <button type="button" class="filter-btn" data-cat="Security & Linux" onclick="setCategory('Security & Linux', this)">SECURITY & LINUX (4)</button>
         </div>
       </div>
 
-      <div class="grid" id="projectsGrid"></div>
-    </section>
+      <!-- Category Sections will render separately here -->
+      <div id="categorizedContainer"></div>
+    </main>
+  </div>
 
-    <!-- DEDICATED DOWNLOAD & SETUP PAGE -->
-    <section id="detailsPage">
-      <button type="button" class="back-link" onclick="openHomePage()">← BACK TO HOME</button>
-      <div class="details-box">
-        <span id="dCategory" style="color: var(--red-bright); font-size: 0.78rem; text-transform: uppercase;"></span>
-        <h1 id="dTitle" style="font-size: 2rem; color: #fff; margin: 0.35rem 0 0.85rem;"></h1>
-        <p id="dDesc" style="color: var(--text-dim); font-size: 0.95rem;"></p>
+  <!-- DEDICATED DOWNLOAD & SETUP PAGE -->
+  <main class="wrapper" id="detailsPage">
+    <button type="button" class="back-link" onclick="openHomePage()">← BACK TO HOME</button>
+    <div class="details-box">
+      <span id="dCategory" style="color: var(--red-bright); font-size: 0.78rem; text-transform: uppercase;"></span>
+      <h1 id="dTitle" style="font-size: 2rem; color: #fff; margin: 0.35rem 0 0.85rem;"></h1>
+      <p id="dDesc" style="color: var(--text-dim); font-size: 0.95rem;"></p>
 
-        <h2 class="section-heading">// HOW TO DOWNLOAD</h2>
-        <ul class="guide-list" id="dDownloadSteps"></ul>
-        <div class="cmd-box" id="dDownloadCmd"></div>
+      <h2 class="section-heading">// HOW TO DOWNLOAD</h2>
+      <ul class="guide-list" id="dDownloadSteps"></ul>
+      <div class="cmd-box" id="dDownloadCmd"></div>
 
-        <h2 class="section-heading">// HOW TO SETUP & RUN</h2>
-        <ul class="guide-list" id="dSetupSteps"></ul>
-        <div class="cmd-box" id="dSetupCmd"></div>
+      <h2 class="section-heading">// HOW TO SETUP & RUN</h2>
+      <ul class="guide-list" id="dSetupSteps"></ul>
+      <div class="cmd-box" id="dSetupCmd"></div>
 
-        <div class="details-cta">
-          <a id="dDownloadBtn" href="#" target="_blank" rel="noopener" class="btn btn-red">↓ DIRECT DOWNLOAD / RELEASES</a>
-          <a id="dSponsorBtn" href="#" target="_blank" rel="noopener" class="btn btn-outline-red">♥ SPONSOR ON GITHUB</a>
-          <a id="dRepoBtn" href="#" target="_blank" rel="noopener" class="btn btn-full" style="grid-column: auto;">VIEW SOURCE REPO</a>
-        </div>
+      <div class="details-cta">
+        <a id="dDownloadBtn" href="#" target="_blank" rel="noopener" class="btn btn-red">↓ DIRECT DOWNLOAD / RELEASES</a>
+        <a id="dSponsorBtn" href="#" target="_blank" rel="noopener" class="btn btn-outline-red">♥ SPONSOR ON GITHUB</a>
+        <a id="dRepoBtn" href="#" target="_blank" rel="noopener" class="btn btn-full" style="grid-column: auto;">VIEW SOURCE REPO</a>
       </div>
-    </section>
+    </div>
   </main>
 
   <footer>
-    <p>VOIDCODE-REPOS • Built with <span>#FF1744</span> & Dark Glass UI</p>
+    <p>VOIDCODE-REPOS • Built by <span>VOIDCODE-ZERO</span> with <span>#FF1744</span> & Dark Glass UI</p>
   </footer>
 
   <script>
+    const categoryOrder = [
+      {
+        key: "Paid Alternatives",
+        title: "Open-Source Paid App Alternatives",
+        subtitle: "Free & self-hosted replacements for popular paid software"
+      },
+      {
+        key: "Core & Data",
+        title: "Core Languages, Data & Typesetting",
+        subtitle: "Foundational runtimes, validation engines & publishing tools"
+      },
+      {
+        key: "Web & Maps",
+        title: "Web Platforms, Sync & Map Engines",
+        subtitle: "Customer engagement, tile servers & developer utilities"
+      },
+      {
+        key: "Security & Linux",
+        title: "Security, Cryptography & Rust Systems",
+        subtitle: "Memory-safe system utilities, compliance & open-source security"
+      }
+    ];
+
     const projects = [
+      // --- Paid Alternatives (10) ---
+      {
+        id: "ollama",
+        name: "Ollama (Paid Cloud AI Alternative)",
+        category: "Paid Alternatives",
+        image: "https://opengraph.githubassets.com/1/ollama/ollama",
+        desc: "Alternative to paid cloud AI/LLM chat subscriptions — run open-source models locally on your own machine.",
+        sponsorUrl: "https://github.com/sponsors/ollama",
+        repoUrl: "https://github.com/ollama/ollama",
+        downloadUrl: "https://github.com/ollama/ollama/releases",
+        downloadSteps: [
+          "Download the installer or release binary from GitHub Releases or clone the repo.",
+          "Ensure sufficient RAM/VRAM for the model you plan to run."
+        ],
+        downloadCmd: "git clone https://github.com/ollama/ollama.git",
+        setupSteps: [
+          "Pull a local model and start an interactive chat session.",
+          "Or run via Docker if preferred."
+        ],
+        setupCmd: "ollama pull llama3.2 && ollama run llama3.2"
+      },
+      {
+        id: "n8n",
+        name: "n8n (Zapier Alternative)",
+        category: "Paid Alternatives",
+        image: "https://opengraph.githubassets.com/1/n8n-io/n8n",
+        desc: "Open-source workflow automation alternative to Zapier with node-based visual building and self-hosting.",
+        sponsorUrl: "https://github.com/sponsors/n8n-io",
+        repoUrl: "https://github.com/n8n-io/n8n",
+        downloadUrl: "https://github.com/n8n-io/n8n/releases",
+        downloadSteps: [
+          "Clone the n8n repository from GitHub or run directly via npx / Docker.",
+          "Ensure Node.js or Docker is installed."
+        ],
+        downloadCmd: "git clone https://github.com/n8n-io/n8n.git",
+        setupSteps: [
+          "Launch n8n quickly using npx or Docker.",
+          "Open the local editor in your browser."
+        ],
+        setupCmd: "npx n8n"
+      },
+      {
+        id: "immich",
+        name: "Immich (Google Photos Alternative)",
+        category: "Paid Alternatives",
+        image: "https://opengraph.githubassets.com/1/immich-app/immich",
+        desc: "Self-hosted photo and video backup alternative to paid Google Photos storage plans.",
+        sponsorUrl: "https://github.com/sponsors/immich-app",
+        repoUrl: "https://github.com/immich-app/immich",
+        downloadUrl: "https://github.com/immich-app/immich/releases",
+        downloadSteps: [
+          "Clone the Immich repository or download release files from GitHub.",
+          "Install Docker and Docker Compose."
+        ],
+        downloadCmd: "git clone https://github.com/immich-app/immich.git",
+        setupSteps: [
+          "Go to the docker setup directory and prepare your .env file.",
+          "Start the Immich stack."
+        ],
+        setupCmd: "cd immich/docker && docker compose up -d"
+      },
+      {
+        id: "bitwarden",
+        name: "Bitwarden (1Password / LastPass Alternative)",
+        category: "Paid Alternatives",
+        image: "https://opengraph.githubassets.com/1/bitwarden/server",
+        desc: "Open-source password manager alternative to paid 1Password and LastPass subscriptions.",
+        sponsorUrl: "https://github.com/sponsors/bitwarden",
+        repoUrl: "https://github.com/bitwarden/server",
+        downloadUrl: "https://github.com/bitwarden/server/releases",
+        downloadSteps: [
+          "Clone the Bitwarden server repository from GitHub.",
+          "Prepare Docker and your hosting environment."
+        ],
+        downloadCmd: "git clone https://github.com/bitwarden/server.git",
+        setupSteps: [
+          "Enter the server directory.",
+          "Inspect project setup and container configuration."
+        ],
+        setupCmd: "cd server && ls -la"
+      },
+      {
+        id: "nextcloud",
+        name: "Nextcloud (Google Drive / Dropbox Alternative)",
+        category: "Paid Alternatives",
+        image: "https://opengraph.githubassets.com/1/nextcloud/server",
+        desc: "Self-hosted cloud storage, file sync, and collaboration alternative to paid Google Drive and Dropbox plans.",
+        sponsorUrl: "https://github.com/sponsors/nextcloud",
+        repoUrl: "https://github.com/nextcloud/server",
+        downloadUrl: "https://github.com/nextcloud/server/releases",
+        downloadSteps: [
+          "Download a release archive or clone the Nextcloud server repository.",
+          "Ensure Docker or a PHP/Web server environment is ready."
+        ],
+        downloadCmd: "git clone https://github.com/nextcloud/server.git",
+        setupSteps: [
+          "Run Nextcloud via Docker for quick local testing.",
+          "Complete setup in your browser."
+        ],
+        setupCmd: "docker run -d -p 8080:80 nextcloud"
+      },
+      {
+        id: "appflowy",
+        name: "AppFlowy (Notion Alternative)",
+        category: "Paid Alternatives",
+        image: "https://opengraph.githubassets.com/1/AppFlowy-IO/AppFlowy",
+        desc: "Open-source notes, docs, and project workspace alternative to paid Notion plans.",
+        sponsorUrl: "https://github.com/sponsors/AppFlowy-IO",
+        repoUrl: "https://github.com/AppFlowy-IO/AppFlowy",
+        downloadUrl: "https://github.com/AppFlowy-IO/AppFlowy/releases",
+        downloadSteps: [
+          "Download desktop release installers from GitHub Releases or clone the repository.",
+          "Ensure Git is installed for source cloning."
+        ],
+        downloadCmd: "git clone https://github.com/AppFlowy-IO/AppFlowy.git",
+        setupSteps: [
+          "Move into the AppFlowy folder.",
+          "Check frontend/backend directories per the README."
+        ],
+        setupCmd: "cd AppFlowy && ls -la"
+      },
+      {
+        id: "stirling-pdf",
+        name: "Stirling-PDF (Adobe Acrobat Alternative)",
+        category: "Paid Alternatives",
+        image: "https://opengraph.githubassets.com/1/Stirling-Tools/Stirling-PDF",
+        desc: "Self-hosted PDF manipulation, merging, splitting, and conversion alternative to paid Adobe Acrobat tools.",
+        sponsorUrl: "https://github.com/sponsors/Stirling-Tools",
+        repoUrl: "https://github.com/Stirling-Tools/Stirling-PDF",
+        downloadUrl: "https://github.com/Stirling-Tools/Stirling-PDF/releases",
+        downloadSteps: [
+          "Clone the Stirling-PDF repository or download release packages from GitHub.",
+          "Make sure Docker is installed."
+        ],
+        downloadCmd: "git clone https://github.com/Stirling-Tools/Stirling-PDF.git",
+        setupSteps: [
+          "Run Stirling-PDF via Docker on port 8080.",
+          "Open http://localhost:8080 in your browser."
+        ],
+        setupCmd: "docker run -d -p 8080:8080 frooodle/s-pdf:latest"
+      },
+      {
+        id: "rustdesk",
+        name: "RustDesk (TeamViewer Alternative)",
+        category: "Paid Alternatives",
+        image: "https://opengraph.githubassets.com/1/rustdesk/rustdesk",
+        desc: "Open-source remote desktop alternative to paid TeamViewer and AnyDesk remote access tools.",
+        sponsorUrl: "https://github.com/sponsors/rustdesk",
+        repoUrl: "https://github.com/rustdesk/rustdesk",
+        downloadUrl: "https://github.com/rustdesk/rustdesk/releases",
+        downloadSteps: [
+          "Download the installer for Windows, macOS, Linux, or mobile from GitHub Releases.",
+          "Or clone the repository to build from source."
+        ],
+        downloadCmd: "git clone https://github.com/rustdesk/rustdesk.git",
+        setupSteps: [
+          "Install the downloaded client package on your system.",
+          "Launch RustDesk and note your ID for remote connections."
+        ],
+        setupCmd: "cd rustdesk && ls -la"
+      },
+      {
+        id: "hoppscotch",
+        name: "Hoppscotch (Postman Alternative)",
+        category: "Paid Alternatives",
+        image: "https://opengraph.githubassets.com/1/hoppscotch/hoppscotch",
+        desc: "Lightweight open-source API development and testing alternative to paid Postman workspaces.",
+        sponsorUrl: "https://github.com/sponsors/hoppscotch",
+        repoUrl: "https://github.com/hoppscotch/hoppscotch",
+        downloadUrl: "https://github.com/hoppscotch/hoppscotch/releases",
+        downloadSteps: [
+          "Clone the Hoppscotch repository from GitHub.",
+          "Ensure Node.js / pnpm or Docker is available."
+        ],
+        downloadCmd: "git clone https://github.com/hoppscotch/hoppscotch.git",
+        setupSteps: [
+          "Enter the hoppscotch directory.",
+          "Install dependencies and start the app."
+        ],
+        setupCmd: "cd hoppscotch && npm install"
+      },
+      {
+        id: "kdenlive",
+        name: "Kdenlive (Adobe Premiere Pro Alternative)",
+        category: "Paid Alternatives",
+        image: "https://opengraph.githubassets.com/1/KDE/kdenlive",
+        desc: "Free and open-source non-linear video editor alternative to paid Adobe Premiere Pro subscriptions.",
+        sponsorUrl: "https://github.com/sponsors/KDE",
+        repoUrl: "https://github.com/KDE/kdenlive",
+        downloadUrl: "https://github.com/KDE/kdenlive/releases",
+        downloadSteps: [
+          "Download Kdenlive installers or clone the repository from GitHub.",
+          "On Linux, you can also install via your package manager."
+        ],
+        downloadCmd: "git clone https://github.com/KDE/kdenlive.git",
+        setupSteps: [
+          "Install via apt on Debian/Ubuntu or run the downloaded installer.",
+          "Launch Kdenlive and start a new video project."
+        ],
+        setupCmd: "sudo apt update && sudo apt install -y kdenlive"
+      },
+
+      // --- Core & Data (3) ---
       {
         id: "python",
         name: "Python (CPython)",
@@ -593,6 +976,28 @@
         setupCmd: "pip install -U pydantic && python3 -c \"from pydantic import BaseModel; print('Pydantic Ready')\""
       },
       {
+        id: "norbert-preining",
+        name: "Norbert Preining",
+        category: "Core & Data",
+        image: "https://opengraph.githubassets.com/1/norbusan",
+        desc: "Maintainer experienced in TeX Live, Debian packaging, and Linux system/typesetting utilities.",
+        sponsorUrl: "https://github.com/sponsors/preining",
+        repoUrl: "https://github.com/norbusan",
+        downloadUrl: "https://github.com/norbusan?tab=repositories",
+        downloadSteps: [
+          "Install TeX Live / Debian packages via your system package manager or browse GitHub repositories.",
+          "Use apt on Debian/Ubuntu for standard TeX Live packages."
+        ],
+        downloadCmd: "sudo apt update && sudo apt install -y texlive-base",
+        setupSteps: [
+          "Verify installation.",
+          "Optionally clone packaging repositories from GitHub."
+        ],
+        setupCmd: "pdflatex --version"
+      },
+
+      // --- Web & Maps (3) ---
+      {
         id: "chatwoot",
         name: "Chatwoot",
         category: "Web & Maps",
@@ -612,6 +1017,48 @@
         ],
         setupCmd: "cd chatwoot && docker compose up -d"
       },
+      {
+        id: "versatiles",
+        name: "VersaTiles",
+        category: "Web & Maps",
+        image: "https://opengraph.githubassets.com/1/versatiles-org/versatiles-rs",
+        desc: "Self-hostable open-source map tile server and processing toolkit written in Rust for fast vector/raster maps.",
+        sponsorUrl: "https://github.com/sponsors/versatiles-org",
+        repoUrl: "https://github.com/versatiles-org/versatiles-rs",
+        downloadUrl: "https://github.com/versatiles-org/versatiles-rs/releases",
+        downloadSteps: [
+          "Download prebuilt binaries from the Releases page or install using Cargo.",
+          "Prepare a .versatiles map container file."
+        ],
+        downloadCmd: "cargo install versatiles",
+        setupSteps: [
+          "Check the CLI version.",
+          "Serve your map tiles locally."
+        ],
+        setupCmd: "versatiles --version && versatiles serve your-map.versatiles"
+      },
+      {
+        id: "solync",
+        name: "Solync",
+        category: "Web & Maps",
+        image: "https://opengraph.githubassets.com/1/solync-org",
+        desc: "Independent open-source software organization focused on developer utilities, sync workflows, and modern tools.",
+        sponsorUrl: "https://github.com/sponsors/solync-org",
+        repoUrl: "https://github.com/solync-org",
+        downloadUrl: "https://github.com/solync-org?tab=repositories",
+        downloadSteps: [
+          "Open the Solync organization repository list on GitHub.",
+          "Clone the specific repository you need."
+        ],
+        downloadCmd: "git clone https://github.com/solync-org/<repo-name>.git",
+        setupSteps: [
+          "Enter the cloned project folder.",
+          "Follow the README instructions inside that repository."
+        ],
+        setupCmd: "cd <repo-name> && ls -la"
+      },
+
+      // --- Security & Linux (4) ---
       {
         id: "opensats",
         name: "OpenSats",
@@ -673,26 +1120,6 @@
         setupCmd: "git clone https://github.com/trifectatechfoundation/sudo-rs.git && cd sudo-rs && cargo build --release"
       },
       {
-        id: "versatiles",
-        name: "VersaTiles",
-        category: "Web & Maps",
-        image: "https://opengraph.githubassets.com/1/versatiles-org/versatiles-rs",
-        desc: "Self-hostable open-source map tile server and processing toolkit written in Rust for fast vector/raster maps.",
-        sponsorUrl: "https://github.com/sponsors/versatiles-org",
-        repoUrl: "https://github.com/versatiles-org/versatiles-rs",
-        downloadUrl: "https://github.com/versatiles-org/versatiles-rs/releases",
-        downloadSteps: [
-          "Download prebuilt binaries from the Releases page or install using Cargo.",
-          "Prepare a .versatiles map container file."
-        ],
-        downloadCmd: "cargo install versatiles",
-        setupSteps: [
-          "Check the CLI version.",
-          "Serve your map tiles locally."
-        ],
-        setupCmd: "versatiles --version && versatiles serve your-map.versatiles"
-      },
-      {
         id: "openlane",
         name: "Openlane",
         category: "Security & Linux",
@@ -711,50 +1138,44 @@
           "Start services with Docker Compose."
         ],
         setupCmd: "cd core && docker compose up -d"
-      },
-      {
-        id: "solync",
-        name: "Solync",
-        category: "Web & Maps",
-        image: "https://opengraph.githubassets.com/1/solync-org",
-        desc: "Independent open-source software organization focused on developer utilities, sync workflows, and modern tools.",
-        sponsorUrl: "https://github.com/sponsors/solync-org",
-        repoUrl: "https://github.com/solync-org",
-        downloadUrl: "https://github.com/solync-org?tab=repositories",
-        downloadSteps: [
-          "Open the Solync organization repository list on GitHub.",
-          "Clone the specific repository you need."
-        ],
-        downloadCmd: "git clone https://github.com/solync-org/<repo-name>.git",
-        setupSteps: [
-          "Enter the cloned project folder.",
-          "Follow the README instructions inside that repository."
-        ],
-        setupCmd: "cd <repo-name> && ls -la"
-      },
-      {
-        id: "norbert-preining",
-        name: "Norbert Preining",
-        category: "Core & Data",
-        image: "https://opengraph.githubassets.com/1/norbusan",
-        desc: "Maintainer experienced in TeX Live, Debian packaging, and Linux system/typesetting utilities.",
-        sponsorUrl: "https://github.com/sponsors/preining",
-        repoUrl: "https://github.com/norbusan",
-        downloadUrl: "https://github.com/norbusan?tab=repositories",
-        downloadSteps: [
-          "Install TeX Live / Debian packages via your system package manager or browse GitHub repositories.",
-          "Use apt on Debian/Ubuntu for standard TeX Live packages."
-        ],
-        downloadCmd: "sudo apt update && sudo apt install -y texlive-base",
-        setupSteps: [
-          "Verify installation.",
-          "Optionally clone packaging repositories from GitHub."
-        ],
-        setupCmd: "pdflatex --version"
       }
     ];
 
     let currentCategory = "all";
+
+    /* Scroll-to-Blur Animation for Hero Portrait */
+    function handlePortraitScroll() {
+      const stage = document.getElementById("portraitStage");
+      const portraitLayer = document.getElementById("heroPortraitLayer");
+      const heroTextCard = document.getElementById("heroTextCard");
+      const scrollCue = document.getElementById("scrollCue");
+      if (!stage || !portraitLayer) return;
+
+      const stageHeight = stage.offsetHeight - window.innerHeight;
+      const scrolled = Math.min(Math.max(window.scrollY, 0), Math.max(stageHeight, 1));
+      const progress = scrolled / Math.max(stageHeight, 1); // 0 -> 1
+
+      // Gradually blur up to 24px, scale slightly to 1.12, and fade into dark background
+      const blurPx = (progress * 24).toFixed(2);
+      const scaleVal = (1 + progress * 0.12).toFixed(3);
+      const opacityVal = Math.max(1 - progress * 0.78, 0.18).toFixed(2);
+
+      portraitLayer.style.filter = `blur(${blurPx}px)`;
+      portraitLayer.style.transform = `scale(${scaleVal})`;
+      portraitLayer.style.opacity = opacityVal;
+
+      if (heroTextCard) {
+        heroTextCard.style.transform = `translateY(${(-progress * 45).toFixed(1)}px)`;
+        heroTextCard.style.opacity = Math.max(1 - progress * 1.15, 0).toFixed(2);
+      }
+
+      if (scrollCue) {
+        scrollCue.style.opacity = Math.max(0.85 - progress * 3, 0).toFixed(2);
+      }
+    }
+
+    window.addEventListener("scroll", handlePortraitScroll, { passive: true });
+    window.addEventListener("resize", handlePortraitScroll);
 
     function setCategory(cat, btn) {
       currentCategory = cat;
@@ -763,38 +1184,16 @@
       renderProjects();
     }
 
-    function renderProjects() {
-      const q = (document.getElementById("searchInput").value || "").toLowerCase().trim();
-      const grid = document.getElementById("projectsGrid");
-      grid.innerHTML = "";
-
-      const list = projects.filter(item => {
-        const catOk = currentCategory === "all" || item.category === currentCategory;
-        const textOk =
-          item.name.toLowerCase().includes(q) ||
-          item.desc.toLowerCase().includes(q) ||
-          item.category.toLowerCase().includes(q);
-        return catOk && textOk;
-      });
-
-      if (!list.length) {
-        grid.innerHTML = `<p style="color: var(--text-dim); grid-column: 1 / -1; text-align: center; padding: 2rem;">No matching projects found.</p>`;
-        return;
-      }
-
-      list.forEach((p, i) => {
-        const card = document.createElement("article");
-        card.className = "card";
-        card.style.animationDelay = `${i * 45}ms`;
-
-        card.innerHTML = `
+    function createCardHTML(p) {
+      return `
+        <article class="card">
           <div class="card-banner">
             <span class="card-tag">${p.category}</span>
             <img src="${p.image}" alt="${p.name}" loading="lazy"
                  onerror="this.src='https://placehold.co/800x400/14070b/ff1744?text=${encodeURIComponent(p.name)}'">
           </div>
           <div class="card-body">
-            <h2 class="card-title">${p.name}</h2>
+            <h3 class="card-title">${p.name}</h3>
             <p class="card-desc">${p.desc}</p>
             <div class="card-actions">
               <a href="${p.sponsorUrl}" target="_blank" rel="noopener" class="btn btn-outline-red">♥ SPONSOR</a>
@@ -802,9 +1201,56 @@
               <button type="button" class="btn btn-full" onclick="openDetailsPage('${p.id}')">HOW TO DOWNLOAD & SETUP →</button>
             </div>
           </div>
+        </article>
+      `;
+    }
+
+    function renderProjects() {
+      const q = (document.getElementById("searchInput").value || "").toLowerCase().trim();
+      const container = document.getElementById("categorizedContainer");
+      container.innerHTML = "";
+
+      let totalMatches = 0;
+
+      categoryOrder.forEach(catMeta => {
+        if (currentCategory !== "all" && currentCategory !== catMeta.key) return;
+
+        const items = projects.filter(item => {
+          if (item.category !== catMeta.key) return false;
+          if (!q) return true;
+          return (
+            item.name.toLowerCase().includes(q) ||
+            item.desc.toLowerCase().includes(q) ||
+            item.category.toLowerCase().includes(q)
+          );
+        });
+
+        if (!items.length) return;
+        totalMatches += items.length;
+
+        const section = document.createElement("section");
+        section.className = "category-section";
+        section.innerHTML = `
+          <div class="category-header">
+            <div>
+              <div class="category-title-wrap">
+                <span class="category-slash">//</span>
+                <h2 class="category-title">${catMeta.title}</h2>
+              </div>
+              <p style="color: var(--text-dim); font-size: 0.82rem; margin-top: 0.25rem;">${catMeta.subtitle}</p>
+            </div>
+            <span class="category-badge">${items.length} REPOS</span>
+          </div>
+          <div class="grid">
+            ${items.map(createCardHTML).join("")}
+          </div>
         `;
-        grid.appendChild(card);
+        container.appendChild(section);
       });
+
+      if (!totalMatches) {
+        container.innerHTML = `<p style="color: var(--text-dim); text-align: center; padding: 3rem 1rem;">No matching repositories found.</p>`;
+      }
     }
 
     function openDetailsPage(id) {
@@ -835,10 +1281,11 @@
       document.getElementById("detailsPage").style.display = "none";
       document.getElementById("homePage").style.display = "block";
       document.getElementById("navHomeBtn").classList.add("active");
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      handlePortraitScroll();
     }
 
     renderProjects();
+    handlePortraitScroll();
   </script>
 </body>
 </html>
