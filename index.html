@@ -1,373 +1,844 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VOIDCODE // Dev Resource Hub</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-    <style>
-        : root {
-            --bg-color: #0d0d0f;
-            --card-bg: #16161a;
-            --text-main: #f4f4f6;
-            --text-muted: #8e8e93;
-            --accent-red: #ff0033;
-            --accent-red-glow: rgba(255, 0, 51, 0.4);
-            --border-color: rgba(255, 255, 255, 0.1);
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VOIDCODE // Developer Repo & Sponsor Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-black: #070709;
+      --bg-elevated: #111116;
+      --glass-red: rgba(255, 23, 68, 0.07);
+      --glass-dark: rgba(18, 18, 24, 0.72);
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --border-red: rgba(255, 23, 68, 0.45);
+      --red-primary: #ff1744;
+      --red-bright: #ff4569;
+      --red-glow: rgba(255, 23, 68, 0.35);
+      --text-main: #f5f5f7;
+      --text-dim: #9e9ea8;
+      --terminal-green: #22c55e;
+    }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Inter', sans-serif;
-        }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            min-height: 100vh;
-            overflow-x: hidden;
-            display: flex;
-            flex-direction: column;
-        }
+    html, body {
+      background-color: var(--bg-black) !important;
+      color: var(--text-main) !important;
+      font-family: 'JetBrains Mono', 'Fira Code', monospace;
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.65;
+    }
 
-        /* Ambient Red Glow */
-        .glow {
-            position: fixed;
-            top: -10%;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 700px;
-            height: 300px;
-            background: linear-gradient(180deg, var(--accent-red-glow) 0%, transparent 100%);
-            filter: blur(100px);
-            z-index: -1;
-            pointer-events: none;
-        }
+    /* Animated Crimson & Obsidian Ambient Layer */
+    .bg-mesh {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(255, 23, 68, 0.18), transparent 45%),
+        radial-gradient(circle at 85% 25%, rgba(185, 28, 28, 0.14), transparent 42%),
+        radial-gradient(circle at 50% 90%, rgba(255, 23, 68, 0.10), transparent 50%),
+        #070709;
+      animation: pulseBg 8s ease-in-out infinite alternate;
+    }
 
-        /* Navigation */
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 2rem 5%;
-            border-bottom: 1px solid var(--border-color);
-        }
+    .grid-lines {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 23, 68, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 23, 68, 0.05) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: radial-gradient(circle at center, black 35%, transparent 88%);
+      -webkit-mask-image: radial-gradient(circle at center, black 35%, transparent 88%);
+    }
 
-        .logo {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--accent-red);
-            letter-spacing: 2px;
-            cursor: pointer;
-        }
+    @keyframes pulseBg {
+      0% { filter: brightness(0.95); transform: scale(1); }
+      100% { filter: brightness(1.12); transform: scale(1.03); }
+    }
 
-        .nav-links a {
-            color: var(--text-muted);
-            text-decoration: none;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.9rem;
-            transition: color 0.3s;
-        }
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.1rem 6%;
+      background: rgba(10, 10, 14, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-red);
+    }
 
-        .nav-links a: hover {
-            color: var(--accent-red);
-        }
+    .brand-logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--red-bright);
+      text-decoration: none;
+      text-shadow: 0 0 18px var(--red-glow);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
 
-        /* Main Container */
-        main {
-            width: 90%;
-            max-width: 1200px;
-            margin: 0 auto;
-            flex: 1;
-            padding: 4rem 0;
-        }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
 
-        /* Hero Section */
-        .hero {
-            text-align: center;
-            margin-bottom: 5rem;
-            animation: fadeIn 1s ease-out;
-        }
+    .nav-btn {
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.85rem;
+      padding: 0.45rem 0.95rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
 
-        .hero h1 {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 3.5rem;
-            letter-spacing: 1px;
-            margin-bottom: 1rem;
-            background: linear-gradient(90deg, #fff, var(--text-muted));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
+    .nav-btn:hover, .nav-btn.active {
+      border-color: var(--red-primary);
+      background: var(--glass-red);
+      color: var(--red-bright);
+      box-shadow: 0 0 15px var(--red-glow);
+    }
 
-        .hero p {
-            color: var(--text-muted);
-            max-width: 600px;
-            margin: 0 auto;
-            line-height: 1.6;
-            font-size: 1.1rem;
-        }
+    /* Wrapper */
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 4.5rem;
+    }
 
-        /* Controls */
-        .controls {
-            display: flex;
-            justify-content: center;
-            margin-bottom: 4rem;
-        }
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 2.5rem 1.5rem 3rem;
+      margin-bottom: 2.5rem;
+      border-radius: 18px;
+      background: var(--glass-dark);
+      border: 1px solid var(--border-red);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 15px 45px rgba(0, 0, 0, 0.65), inset 0 0 30px rgba(255, 23, 68, 0.06);
+      animation: fadeSlideUp 0.7s ease forwards;
+    }
 
-        #searchBox {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            padding: 1rem 1.5rem;
-            border-radius: 8px;
-            color: var(--text-main);
-            width: 100%;
-            max-width: 500px;
-            outline: none;
-            font-family: 'JetBrains Mono', monospace;
-            transition: border-color 0.3s;
-        }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      color: var(--red-bright);
+      background: rgba(255, 23, 68, 0.12);
+      border: 1px solid var(--border-red);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 1.2rem;
+    }
 
-        #searchBox: focus {
-            border-color: var(--accent-red);
-            box-shadow: 0 0 10px var(--accent-red-glow);
-        }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--red-primary);
+      box-shadow: 0 0 10px var(--red-primary);
+      animation: blink 1.6s infinite;
+    }
 
-        /* Grid */
-        .repo-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 2rem;
-        }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
 
-        .repo-card {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 2rem;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
-            animation: fadeIn 0.5s ease-out forwards;
-        }
+    .hero h1 {
+      font-size: clamp(1.9rem, 4.5vw, 3.2rem);
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.5px;
+      margin-bottom: 0.9rem;
+    }
 
-        .repo-card:hover {
-            transform: translateY(-5px);
-            border-color: var(--accent-red);
-            box-shadow: 0 5px 20px var(--accent-red-glow);
-        }
+    .hero h1 span {
+      color: var(--red-primary);
+      text-shadow: 0 0 22px var(--red-glow);
+    }
 
-        .repo-title {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 1.25rem;
-            margin-bottom: 1rem;
-            color: var(--text-main);
-        }
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto;
+      color: var(--text-dim);
+      font-size: 0.95rem;
+    }
 
-        .repo-desc {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            line-height: 1.6;
-            margin-bottom: 2rem;
-        }
+    /* Search & Filter */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2.2rem;
+    }
 
-        .btn-details {
-            background: transparent;
-            border: 1px solid var(--accent-red);
-            color: var(--accent-red);
-            padding: 0.8rem 1.5rem;
-            border-radius: 4px;
-            cursor: pointer;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.85rem;
-            transition: background 0.3s, color 0.3s;
-            align-self: flex-start;
-        }
+    .search-input {
+      flex: 1 1 320px;
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 0.8rem 1.1rem;
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+      transition: all 0.25s ease;
+    }
 
-        .btn-details:hover {
-            background: var(--accent-red);
-            color: #fff;
-        }
+    .search-input:focus {
+      border-color: var(--red-primary);
+      box-shadow: 0 0 16px var(--red-glow);
+    }
 
-        /* Details View (Hidden by Default) */
-        #detailsView {
-            display: none;
-            animation: fadeIn 0.5s ease-out;
-        }
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
 
-        .back-btn {
-            background: transparent;
-            border: none;
-            color: var(--text-muted);
-            cursor: pointer;
-            font-family: 'JetBrains Mono', monospace;
-            margin-bottom: 2rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
+    .filter-btn {
+      background: var(--bg-elevated);
+      color: var(--text-dim);
+      border: 1px solid var(--border-subtle);
+      padding: 0.65rem 1rem;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
 
-        .back-btn:hover {
-            color: var(--accent-red);
-        }
+    .filter-btn:hover, .filter-btn.active {
+      color: #fff;
+      border-color: var(--red-primary);
+      background: rgba(255, 23, 68, 0.18);
+    }
 
-        .code-block {
-            background: #000;
-            border: 1px solid var(--border-color);
-            padding: 1.5rem;
-            border-radius: 8px;
-            font-family: 'JetBrains Mono', monospace;
-            color: #00ff66;
-            margin-top: 1rem;
-            margin-bottom: 2rem;
-            overflow-x: auto;
-        }
+    /* Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1.6rem;
+    }
 
-        footer {
-            text-align: center;
-            padding: 2rem;
-            border-top: 1px solid var(--border-color);
-            color: var(--text-muted);
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.8rem;
-        }
+    .card {
+      background: var(--glass-dark);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      overflow: hidden;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      animation: fadeSlideUp 0.55s ease both;
+    }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: var(--red-primary);
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.75), 0 0 22px var(--red-glow);
+    }
 
-        @media (max-width: 768px) {
-            .hero h1 { font-size: 2.5rem; }
-            .repo-grid { grid-template-columns: 1fr; }
-        }
-    </style>
+    .card-banner {
+      position: relative;
+      height: 165px;
+      background: #12090c;
+      border-bottom: 1px solid var(--border-subtle);
+      overflow: hidden;
+    }
+
+    .card-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.88;
+      transition: transform 0.45s ease;
+    }
+
+    .card:hover .card-banner img {
+      transform: scale(1.05);
+    }
+
+    .card-tag {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(7, 7, 9, 0.85);
+      border: 1px solid var(--border-red);
+      color: var(--red-bright);
+      font-size: 0.72rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+    }
+
+    .card-body {
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.55rem;
+    }
+
+    .card-desc {
+      font-size: 0.86rem;
+      color: var(--text-dim);
+      margin-bottom: 1.1rem;
+      flex: 1;
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.25s ease;
+    }
+
+    .btn-red {
+      background: var(--red-primary);
+      color: #fff;
+      border-color: var(--red-primary);
+    }
+
+    .btn-red:hover {
+      background: var(--red-bright);
+      box-shadow: 0 0 18px var(--red-glow);
+    }
+
+    .btn-outline-red {
+      background: rgba(255, 23, 68, 0.08);
+      color: var(--red-bright);
+      border-color: var(--border-red);
+    }
+
+    .btn-outline-red:hover {
+      background: rgba(255, 23, 68, 0.2);
+      color: #fff;
+    }
+
+    .btn-full {
+      grid-column: span 2;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-main);
+      border-color: var(--border-subtle);
+    }
+
+    .btn-full:hover {
+      border-color: var(--red-primary);
+      color: var(--red-bright);
+    }
+
+    /* Dedicated Details Page View */
+    #detailsPage {
+      display: none;
+      animation: fadeSlideUp 0.45s ease;
+    }
+
+    .details-box {
+      background: var(--glass-dark);
+      border: 1px solid var(--border-red);
+      border-radius: 16px;
+      padding: 2rem;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: transparent;
+      border: 1px solid var(--border-red);
+      color: var(--red-bright);
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      cursor: pointer;
+      margin-bottom: 1.5rem;
+      transition: all 0.25s ease;
+    }
+
+    .back-link:hover {
+      background: var(--red-primary);
+      color: #fff;
+    }
+
+    .section-heading {
+      font-size: 1.05rem;
+      color: var(--red-bright);
+      margin-top: 1.75rem;
+      margin-bottom: 0.65rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px dashed rgba(255, 23, 68, 0.35);
+    }
+
+    .guide-list {
+      padding-left: 1.25rem;
+      color: var(--text-main);
+      font-size: 0.9rem;
+    }
+
+    .guide-list li {
+      margin-bottom: 0.5rem;
+    }
+
+    .cmd-box {
+      background: #050507;
+      border: 1px solid var(--border-subtle);
+      border-left: 3px solid var(--red-primary);
+      border-radius: 8px;
+      padding: 0.9rem 1rem;
+      margin: 0.6rem 0 1rem;
+      color: var(--terminal-green);
+      font-size: 0.85rem;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    .details-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-top: 2rem;
+    }
+
+    /* Footer */
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 1.8rem 1rem;
+      border-top: 1px solid var(--border-subtle);
+      background: rgba(10, 10, 14, 0.85);
+      color: var(--text-dim);
+      font-size: 0.82rem;
+    }
+
+    footer span {
+      color: var(--red-bright);
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 520px) {
+      .grid { grid-template-columns: 1fr; }
+      .card-actions { grid-template-columns: 1fr; }
+      .btn-full { grid-column: span 1; }
+      .details-box { padding: 1.35rem; }
+    }
+  </style>
 </head>
 <body>
+  <div class="bg-mesh"></div>
+  <div class="grid-lines"></div>
 
-    <div class="glow"></div>
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <a class="brand-logo" onclick="openHomePage()">[ VOIDCODE ]</a>
+    <div class="nav-right">
+      <button type="button" class="nav-btn active" id="navHomeBtn" onclick="openHomePage()">HOME</button>
+      <a class="nav-btn" href="https://github.com/VOIDCODE-ZERO" target="_blank" rel="noopener">GITHUB</a>
+    </div>
+  </header>
 
-    <nav>
-        <div class="logo" onclick="showHome()">VOIDCODE</div>
-        <div class="nav-links">
-            <a href="#" onclick="showHome()">HOME</a>
+  <main class="wrapper">
+    <!-- HOME PAGE -->
+    <section id="homePage">
+      <div class="hero">
+        <div class="status-pill"><span class="dot"></span> CRIMSON DEV REPOSITORY & SPONSOR INDEX</div>
+        <h1>VOIDCODE <span>DEV HUB</span></h1>
+        <p>Dark-mode open-source directory with sponsor links, direct downloads, and a dedicated page for step-by-step download & setup guides.</p>
+      </div>
+
+      <div class="toolbar">
+        <input type="text" id="searchInput" class="search-input" placeholder="Search project name, stack, or description..." oninput="renderProjects()" />
+        <div class="filter-group">
+          <button type="button" class="filter-btn active" data-cat="all" onclick="setCategory('all', this)">ALL (10)</button>
+          <button type="button" class="filter-btn" data-cat="Core & Data" onclick="setCategory('Core & Data', this)">CORE & DATA</button>
+          <button type="button" class="filter-btn" data-cat="Web & Maps" onclick="setCategory('Web & Maps', this)">WEB & MAPS</button>
+          <button type="button" class="filter-btn" data-cat="Security & Linux" onclick="setCategory('Security & Linux', this)">SECURITY & LINUX</button>
         </div>
-    </nav>
+      </div>
 
-    <main>
-        <!-- Home Section -->
-        <section id="homeView">
-            <div class="hero">
-                <h1>DEV REPOSITORY HUB</h1>
-                <p>Curated high-impact repositories. Built for developers, visualised in deep dark aesthetics.</p>
+      <div class="grid" id="projectsGrid"></div>
+    </section>
+
+    <!-- DEDICATED DOWNLOAD & SETUP PAGE -->
+    <section id="detailsPage">
+      <button type="button" class="back-link" onclick="openHomePage()">← BACK TO HOME</button>
+      <div class="details-box">
+        <span id="dCategory" style="color: var(--red-bright); font-size: 0.78rem; text-transform: uppercase;"></span>
+        <h1 id="dTitle" style="font-size: 2rem; color: #fff; margin: 0.35rem 0 0.85rem;"></h1>
+        <p id="dDesc" style="color: var(--text-dim); font-size: 0.95rem;"></p>
+
+        <h2 class="section-heading">// HOW TO DOWNLOAD</h2>
+        <ul class="guide-list" id="dDownloadSteps"></ul>
+        <div class="cmd-box" id="dDownloadCmd"></div>
+
+        <h2 class="section-heading">// HOW TO SETUP & RUN</h2>
+        <ul class="guide-list" id="dSetupSteps"></ul>
+        <div class="cmd-box" id="dSetupCmd"></div>
+
+        <div class="details-cta">
+          <a id="dDownloadBtn" href="#" target="_blank" rel="noopener" class="btn btn-red">↓ DIRECT DOWNLOAD / RELEASES</a>
+          <a id="dSponsorBtn" href="#" target="_blank" rel="noopener" class="btn btn-outline-red">♥ SPONSOR ON GITHUB</a>
+          <a id="dRepoBtn" href="#" target="_blank" rel="noopener" class="btn btn-full" style="grid-column: auto;">VIEW SOURCE REPO</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>VOIDCODE-REPOS • Built with <span>#FF1744</span> & Dark Glass UI</p>
+  </footer>
+
+  <script>
+    const projects = [
+      {
+        id: "python",
+        name: "Python (CPython)",
+        category: "Core & Data",
+        image: "https://opengraph.githubassets.com/1/python/cpython",
+        desc: "Official Python language runtime and standard library used across backend services, automation, data science, and AI.",
+        sponsorUrl: "https://github.com/sponsors/python",
+        repoUrl: "https://github.com/python/cpython",
+        downloadUrl: "https://github.com/python/cpython/releases",
+        downloadSteps: [
+          "Click Direct Download / Releases to open official CPython release builds or source archives.",
+          "Alternatively, clone the official source repository directly via Git."
+        ],
+        downloadCmd: "git clone https://github.com/python/cpython.git",
+        setupSteps: [
+          "Enter the cloned directory and configure the build.",
+          "Compile and verify the Python version in your terminal."
+        ],
+        setupCmd: "cd cpython && ./configure --enable-optimizations && make -j$(nproc) && python3 --version"
+      },
+      {
+        id: "pydantic",
+        name: "Pydantic",
+        category: "Core & Data",
+        image: "https://opengraph.githubassets.com/1/pydantic/pydantic",
+        desc: "Fast Python data validation and settings library powered by type hints and a high-speed Rust validation core.",
+        sponsorUrl: "https://github.com/sponsors/pydantic",
+        repoUrl: "https://github.com/pydantic/pydantic",
+        downloadUrl: "https://github.com/pydantic/pydantic/releases",
+        downloadSteps: [
+          "Install the published package from PyPI or download release source tarballs from GitHub.",
+          "Ensure Python 3.8+ and pip are available on your machine."
+        ],
+        downloadCmd: "pip install pydantic",
+        setupSteps: [
+          "Upgrade to the latest version if needed.",
+          "Test importing BaseModel in a quick Python command."
+        ],
+        setupCmd: "pip install -U pydantic && python3 -c \"from pydantic import BaseModel; print('Pydantic Ready')\""
+      },
+      {
+        id: "chatwoot",
+        name: "Chatwoot",
+        category: "Web & Maps",
+        image: "https://opengraph.githubassets.com/1/chatwoot/chatwoot",
+        desc: "Open-source customer support and live-chat engagement platform for teams managing omnichannel conversations.",
+        sponsorUrl: "https://github.com/sponsors/chatwoot",
+        repoUrl: "https://github.com/chatwoot/chatwoot",
+        downloadUrl: "https://github.com/chatwoot/chatwoot/releases",
+        downloadSteps: [
+          "Clone the Chatwoot repository or download a release archive from GitHub.",
+          "Make sure Docker and Docker Compose are installed."
+        ],
+        downloadCmd: "git clone https://github.com/chatwoot/chatwoot.git",
+        setupSteps: [
+          "Navigate into the project folder.",
+          "Start the containers using Docker Compose."
+        ],
+        setupCmd: "cd chatwoot && docker compose up -d"
+      },
+      {
+        id: "opensats",
+        name: "OpenSats",
+        category: "Security & Linux",
+        image: "https://opengraph.githubassets.com/1/OpenSats/website",
+        desc: "Non-profit supporting open-source Bitcoin Core contributors, freedom tech, and privacy-focused software projects.",
+        sponsorUrl: "https://github.com/sponsors/OpenSats",
+        repoUrl: "https://github.com/OpenSats/website",
+        downloadUrl: "https://github.com/OpenSats/website/archive/refs/heads/master.zip",
+        downloadSteps: [
+          "Download the repository ZIP archive or clone the project with Git.",
+          "Install Node.js (LTS recommended) on your system."
+        ],
+        downloadCmd: "git clone https://github.com/OpenSats/website.git",
+        setupSteps: [
+          "Install project dependencies.",
+          "Launch the local development server."
+        ],
+        setupCmd: "cd website && npm install && npm run dev"
+      },
+      {
+        id: "blockchain-commons",
+        name: "Blockchain Commons",
+        category: "Security & Linux",
+        image: "https://opengraph.githubassets.com/1/BlockchainCommons/bc-ur",
+        desc: "Open digital infrastructure and cryptographic specification work including Gordian and Uniform Resources (UR).",
+        sponsorUrl: "https://github.com/sponsors/BlockchainCommons",
+        repoUrl: "https://github.com/BlockchainCommons",
+        downloadUrl: "https://github.com/BlockchainCommons/bc-ur/releases",
+        downloadSteps: [
+          "Clone the bc-ur reference repository or download release packages from GitHub.",
+          "Ensure build tools (git, make, compiler) are installed."
+        ],
+        downloadCmd: "git clone https://github.com/BlockchainCommons/bc-ur.git",
+        setupSteps: [
+          "Move into the bc-ur directory.",
+          "Configure and build the reference library."
+        ],
+        setupCmd: "cd bc-ur && ./configure && make"
+      },
+      {
+        id: "trifecta-tech",
+        name: "Trifecta Tech Foundation",
+        category: "Security & Linux",
+        image: "https://opengraph.githubassets.com/1/trifectatechfoundation/sudo-rs",
+        desc: "Foundation building memory-safe critical internet and system utilities in Rust, including sudo-rs and ntpd-rs.",
+        sponsorUrl: "https://github.com/sponsors/trifectatechfoundation",
+        repoUrl: "https://github.com/trifectatechfoundation/sudo-rs",
+        downloadUrl: "https://github.com/trifectatechfoundation/sudo-rs/releases",
+        downloadSteps: [
+          "Download release packages from GitHub or install via Rust's cargo tool.",
+          "Verify Rust toolchain installation if building from source."
+        ],
+        downloadCmd: "cargo install sudo-rs",
+        setupSteps: [
+          "Clone the repository if you want to inspect or build local branches.",
+          "Run cargo build to compile."
+        ],
+        setupCmd: "git clone https://github.com/trifectatechfoundation/sudo-rs.git && cd sudo-rs && cargo build --release"
+      },
+      {
+        id: "versatiles",
+        name: "VersaTiles",
+        category: "Web & Maps",
+        image: "https://opengraph.githubassets.com/1/versatiles-org/versatiles-rs",
+        desc: "Self-hostable open-source map tile server and processing toolkit written in Rust for fast vector/raster maps.",
+        sponsorUrl: "https://github.com/sponsors/versatiles-org",
+        repoUrl: "https://github.com/versatiles-org/versatiles-rs",
+        downloadUrl: "https://github.com/versatiles-org/versatiles-rs/releases",
+        downloadSteps: [
+          "Download prebuilt binaries from the Releases page or install using Cargo.",
+          "Prepare a .versatiles map container file."
+        ],
+        downloadCmd: "cargo install versatiles",
+        setupSteps: [
+          "Check the CLI version.",
+          "Serve your map tiles locally."
+        ],
+        setupCmd: "versatiles --version && versatiles serve your-map.versatiles"
+      },
+      {
+        id: "openlane",
+        name: "Openlane",
+        category: "Security & Linux",
+        image: "https://opengraph.githubassets.com/1/theopenlane/core",
+        desc: "Open-source security compliance, governance, and trust center tooling for engineering organizations.",
+        sponsorUrl: "https://github.com/sponsors/theopenlane",
+        repoUrl: "https://github.com/theopenlane/core",
+        downloadUrl: "https://github.com/theopenlane/core/releases",
+        downloadSteps: [
+          "Clone the Openlane core repository or grab release assets from GitHub.",
+          "Make sure Docker is running for local stack deployment."
+        ],
+        downloadCmd: "git clone https://github.com/theopenlane/core.git",
+        setupSteps: [
+          "Enter the core directory.",
+          "Start services with Docker Compose."
+        ],
+        setupCmd: "cd core && docker compose up -d"
+      },
+      {
+        id: "solync",
+        name: "Solync",
+        category: "Web & Maps",
+        image: "https://opengraph.githubassets.com/1/solync-org",
+        desc: "Independent open-source software organization focused on developer utilities, sync workflows, and modern tools.",
+        sponsorUrl: "https://github.com/sponsors/solync-org",
+        repoUrl: "https://github.com/solync-org",
+        downloadUrl: "https://github.com/solync-org?tab=repositories",
+        downloadSteps: [
+          "Open the Solync organization repository list on GitHub.",
+          "Clone the specific repository you need."
+        ],
+        downloadCmd: "git clone https://github.com/solync-org/<repo-name>.git",
+        setupSteps: [
+          "Enter the cloned project folder.",
+          "Follow the README instructions inside that repository."
+        ],
+        setupCmd: "cd <repo-name> && ls -la"
+      },
+      {
+        id: "norbert-preining",
+        name: "Norbert Preining",
+        category: "Core & Data",
+        image: "https://opengraph.githubassets.com/1/norbusan",
+        desc: "Maintainer experienced in TeX Live, Debian packaging, and Linux system/typesetting utilities.",
+        sponsorUrl: "https://github.com/sponsors/preining",
+        repoUrl: "https://github.com/norbusan",
+        downloadUrl: "https://github.com/norbusan?tab=repositories",
+        downloadSteps: [
+          "Install TeX Live / Debian packages via your system package manager or browse GitHub repositories.",
+          "Use apt on Debian/Ubuntu for standard TeX Live packages."
+        ],
+        downloadCmd: "sudo apt update && sudo apt install -y texlive-base",
+        setupSteps: [
+          "Verify installation.",
+          "Optionally clone packaging repositories from GitHub."
+        ],
+        setupCmd: "pdflatex --version"
+      }
+    ];
+
+    let currentCategory = "all";
+
+    function setCategory(cat, btn) {
+      currentCategory = cat;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderProjects();
+    }
+
+    function renderProjects() {
+      const q = (document.getElementById("searchInput").value || "").toLowerCase().trim();
+      const grid = document.getElementById("projectsGrid");
+      grid.innerHTML = "";
+
+      const list = projects.filter(item => {
+        const catOk = currentCategory === "all" || item.category === currentCategory;
+        const textOk =
+          item.name.toLowerCase().includes(q) ||
+          item.desc.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q);
+        return catOk && textOk;
+      });
+
+      if (!list.length) {
+        grid.innerHTML = `<p style="color: var(--text-dim); grid-column: 1 / -1; text-align: center; padding: 2rem;">No matching projects found.</p>`;
+        return;
+      }
+
+      list.forEach((p, i) => {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.style.animationDelay = `${i * 45}ms`;
+
+        card.innerHTML = `
+          <div class="card-banner">
+            <span class="card-tag">${p.category}</span>
+            <img src="${p.image}" alt="${p.name}" loading="lazy"
+                 onerror="this.src='https://placehold.co/800x400/14070b/ff1744?text=${encodeURIComponent(p.name)}'">
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">${p.name}</h2>
+            <p class="card-desc">${p.desc}</p>
+            <div class="card-actions">
+              <a href="${p.sponsorUrl}" target="_blank" rel="noopener" class="btn btn-outline-red">♥ SPONSOR</a>
+              <button type="button" class="btn btn-red" onclick="openDetailsPage('${p.id}')">↓ DOWNLOAD</button>
+              <button type="button" class="btn btn-full" onclick="openDetailsPage('${p.id}')">HOW TO DOWNLOAD & SETUP →</button>
             </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
 
-            <div class="controls">
-                <input type="text" id="searchBox" placeholder="SEARCH REPOSITORIES..." oninput="filterRepos()">
-            </div>
+    function openDetailsPage(id) {
+      const p = projects.find(item => item.id === id);
+      if (!p) return;
 
-            <div class="repo-grid" id="repoGrid">
-                <!-- Cards will be populated via JS -->
-            </div>
-        </section>
+      document.getElementById("dCategory").textContent = p.category;
+      document.getElementById("dTitle").textContent = p.name;
+      document.getElementById("dDesc").textContent = p.desc;
 
-        <!-- Details Section -->
-        <section id="detailsView">
-            <button class="back-btn" onclick="showHome()">← BACK TO ALL</button>
-            <h1 id="detailTitle" style="font-family: 'JetBrains Mono', monospace; font-size: 2.5rem; color: var(--accent-red); margin-bottom: 1rem;"></h1>
-            <p id="detailDesc" style="color: var(--text-muted); font-size: 1.1rem; line-height: 1.6; margin-bottom: 2rem;"></p>
-            
-            <h2 style="font-family: 'JetBrains Mono', monospace; font-size: 1.2rem; margin-bottom: 0.5rem; color: #fff;">// HOW TO SETUP</h2>
-            <div class="code-block" id="detailStep1"></div>
+      document.getElementById("dDownloadSteps").innerHTML = p.downloadSteps.map(s => `<li>${s}</li>`).join("");
+      document.getElementById("dDownloadCmd").textContent = `$ ${p.downloadCmd}`;
 
-            <h2 style="font-family: 'JetBrains Mono', monospace; font-size: 1.2rem; margin-bottom: 0.5rem; color: #fff;">// HOW TO DOWNLOAD</h2>
-            <div class="code-block" id="detailStep2"></div>
+      document.getElementById("dSetupSteps").innerHTML = p.setupSteps.map(s => `<li>${s}</li>`).join("");
+      document.getElementById("dSetupCmd").textContent = `$ ${p.setupCmd}`;
 
-            <a id="detailLink" href="#" target="_blank" style="background: var(--accent-red); color: #fff; padding: 1rem 2rem; text-decoration: none; font-family: 'JetBrains Mono', monospace; border-radius: 4px; display: inline-block;">OPEN GITHUB REPO</a>
-        </section>
-    </main>
+      document.getElementById("dDownloadBtn").href = p.downloadUrl;
+      document.getElementById("dSponsorBtn").href = p.sponsorUrl;
+      document.getElementById("dRepoBtn").href = p.repoUrl;
 
-    <footer>
-        <p>// BUILT FOR THE OPEN SOURCE COMMUNITY</p>
-    </footer>
+      document.getElementById("homePage").style.display = "none";
+      document.getElementById("detailsPage").style.display = "block";
+      document.getElementById("navHomeBtn").classList.remove("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
 
-    <script>
-        const repos = [
-            {
-                title: "VOID-ENGINE",
-                desc: "Next-gen graphics rendering pipeline built with Vulkan and custom shaders.",
-                setupCmd: "git clone https://github.com/voidcode/void-engine.git && cd void-engine && make build",
-                downloadCmd: "wget https://github.com/voidcode/void-engine/releases/latest/download/engine.zip",
-                url: "https://github.com"
-            },
-            {
-                title: "NEO-TERMINAL",
-                desc: "Minimalist terminal emulator with GPU acceleration and built-in AI assistant.",
-                setupCmd: "npm install -g neo-terminal && neo-terminal --init",
-                downloadCmd: "curl -sL https://install.neo-terminal.dev | bash",
-                url: "https://github.com"
-            },
-            {
-                title: "QUANTUM-DB",
-                desc: "Distributed, memory-first database engine designed for high-frequency trading.",
-                setupCmd: "docker run -d -p 8080:8080 voidcode/quantum-db: latest",
-                downloadCmd: "git clone https://github.com/voidcode/quantum-db.git --depth 1",
-                url: "https://github.com"
-            }
-        ];
+    function openHomePage() {
+      document.getElementById("detailsPage").style.display = "none";
+      document.getElementById("homePage").style.display = "block";
+      document.getElementById("navHomeBtn").classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
 
-        function renderRepos(filter = "") {
-            const grid = document.getElementById('repoGrid');
-            grid.innerHTML = '';
-
-            const filtered = repos.filter(r => r.title.toLowerCase().includes(filter.toLowerCase()));
-
-            filtered.forEach(repo => {
-                const card = document.createElement('div');
-                card.className = 'repo-card';
-                card.innerHTML = `
-                    <div>
-                        <h3 class="repo-title">${repo.title}</h3>
-                        <p class="repo-desc">${repo.desc}</p>
-                    </div>
-                    <button class="btn-details" onclick="showDetails('${repo.title}')">DOWNLOAD GUIDELINES →</button>
-                `;
-                grid.appendChild(card);
-            });
-        }
-
-        function filterRepos() {
-            const val = document.getElementById('searchBox').value;
-            renderRepos(val);
-        }
-
-        function showDetails(title) {
-            const repo = repos.find(r => r.title === title);
-            if (!repo) return;
-
-            document.getElementById('detailTitle').innerText = repo.title;
-            document.getElementById('detailDesc').innerText = repo.desc;
-            document.getElementById('detailStep1').innerText = `$ ${repo.setupCmd}`;
-            document.getElementById('detailStep2').innerText = `$ ${repo.downloadCmd}`;
-            document.getElementById('detailLink').href = repo.url;
-
-            document.getElementById('homeView').style.display = 'none';
-            document.getElementById('detailsView').style.display = 'block';
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function showHome() {
-            document.getElementById('homeView').style.display = 'block';
-            document.getElementById('detailsView').style.display = 'none';
-        }
-
-        // Initial Load
-        renderRepos();
-    </script>
+    renderProjects();
+  </script>
 </body>
 </html>
